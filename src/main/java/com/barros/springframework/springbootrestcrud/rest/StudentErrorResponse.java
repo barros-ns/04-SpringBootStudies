@@ -1,4 +1,4 @@
-package com.barros.springframework.springbootrestcrud.entity;
+package com.barros.springframework.springbootrestcrud.rest;
 
 public class StudentErrorResponse {
     private int status;

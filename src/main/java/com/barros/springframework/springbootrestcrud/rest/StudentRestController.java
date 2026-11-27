@@ -43,7 +43,7 @@ public class StudentRestController {
     }
 
     @ExceptionHandler()
-    public ResponseEntity<StudentErrorResponse> handleExecption(StudentNotFoundException e){
+    public ResponseEntity<StudentErrorResponse> handleException(StudentNotFoundException e){
         // Create a Student Error Response
         StudentErrorResponse error = new StudentErrorResponse();
 
@@ -54,5 +54,21 @@ public class StudentRestController {
         //return response entity
 
         return new ResponseEntity<>(error,HttpStatus.NOT_FOUND);
+    }
+
+    //Add another exception handler, to catch any exception
+
+    @ExceptionHandler()
+    public ResponseEntity<StudentErrorResponse> handleException(Exception e){
+        // Create a Student Error Response
+        StudentErrorResponse error = new StudentErrorResponse();
+
+        error.setStatus(HttpStatus.BAD_REQUEST.value());
+        error.setMessage(e.getMessage());
+        error.setTimeStamp(System.currentTimeMillis());
+
+        //return response entity
+
+        return new ResponseEntity<>(error,HttpStatus.BAD_REQUEST);
     }
 }
